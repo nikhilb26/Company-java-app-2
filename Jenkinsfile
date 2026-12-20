@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'JDK21'
+        maven 'Maven3'
+    }
+
     stages {
         stage('Build') {
             steps {
@@ -12,6 +17,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing Application'
+                bat 'mvn test'
             }
         }
 
